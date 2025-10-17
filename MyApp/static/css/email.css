@@ -1,0 +1,145 @@
+/* Import Google font - Poppins */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
+
+* {
+    margin: 0; /* Reset margin */
+    padding: 0; /* Reset padding */
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+}
+
+.container {
+    background: #fff;
+    padding: 20px; /* Consistent padding */
+    border-radius: 10px; /* Slightly reduced border radius */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    width: 90%; /* Responsive width */
+    max-width: 400px; /* Max width for larger screens */
+}
+
+h4 {
+    color: #333;
+    font-weight: 500;
+    text-align: center;
+    margin: 20px 0; /* Increased margin */
+}
+.success-message {
+    font-weight: bold; /* Make the success message bold */
+    text-align: center;
+}
+
+.input-field {
+    width: 100%;
+    margin-top: 10px; /* Reduced margin */
+    display: flex; /* Flex to center */
+    justify-content: center; /* Center the input field */
+}
+
+.input-field input {
+    width: 80%; /* Reduced width */
+    height: 40px; /* Increased height for better usability */
+    padding: 10px; /* Increased padding */
+    font-size: 1rem; /* Increased font size for better readability */
+    border-radius: 5px; /* Slightly reduced border radius */
+    border: 1px solid #ddd;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.3s; /* Transition for border color */
+}
+
+.input-field input:focus {
+    border-color: #17a; /* Change border color on focus */
+    box-shadow: 0 0 5px rgba(23, 168, 255, 0.5); /* Light glow effect */
+}
+
+button {
+    margin-top: 10px; /* Slightly increased margin */
+    width: 80%; /* Consistent width */
+    height: 40px; /* Increased height */
+    font-size: 1rem; /* Consistent font size */
+    color: #fff; /* Set text color to white */
+    background: #000; /* Background color */
+    border: none;
+    border-radius: 5px; /* Slightly reduced border radius */
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s; /* Smooth transition */
+}
+
+button:hover {
+    background: #333; /* Darker background on hover */
+    transform: scale(1.05); /* Slight scale effect on hover */
+}
+
+/* OTP input styling */
+.otp-container {
+    display: flex;
+    flex-direction: row; /* Row layout for OTP boxes */
+    gap: 8px; /* Space between boxes */
+    justify-content: center; /* Center the boxes horizontally */
+}
+
+.otp-box {
+    width: 40px; /* Increased width for better usability */
+    height: 40px; /* Increased height for better usability */
+    text-align: center; /* Center text */
+    font-size: 1.5rem; /* Increased font size for better readability */
+    border: 1px solid #ddd; /* Border styling */
+    border-radius: 5px; /* Slightly reduced border radius */
+    outline: none; /* Remove outline */
+    transition: border-color 0.3s; /* Transition for border color */
+}
+
+.otp-box:focus {
+    border-color: #17a; /* Change border color on focus */
+    box-shadow: 0 0 5px rgba(23, 168, 255, 0.5); /* Light glow effect */
+}
+
+header {
+    font-size: 2rem; /* Increased size for header */
+    text-align: center; /* Center the text */
+    margin-bottom: 20px; /* Add space below header */
+}
+
+/* Placeholder styles */
+input::placeholder {
+    color: #bbb; /* Light gray for placeholder text */
+    opacity: 1; /* Ensure placeholder is fully opaque */
+}
+
+
+.message-container {
+    display: flex;
+    justify-content: center;  /* Center horizontally */
+    align-items: center;      /* Center vertically */
+    flex-direction: column;   /* Arrange messages vertically */
+    margin: 20px 0;          /* Space above and below the messages */
+}
+
+.message {
+    padding: 10px 20px;      /* Add padding for better appearance */
+    border-radius: 5px;      /* Rounded corners */
+    margin: 5px 0;           /* Space between messages */
+    text-align: center;       /* Center text */
+    width: 100%;              /* Allow it to take full width */
+    max-width: 400px;        /* Limit the width */
+}
+
+.message.success {
+    background-color: #d4edda; /* Light green background */
+    color: #155724;             /* Dark green text */
+    border: 1px solid #c3e6cb;  /* Green border */
+}
+
+.message.error {
+    background-color: #f8d7da;  /* Light red background */
+    color: #721c24;             /* Dark red text */
+    border: 1px solid #f5c6cb;  /* Red border */
+}

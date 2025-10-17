@@ -1,0 +1,35 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Website{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <!-- Navbar Section -->
+    <div class="navbar">
+        <div class="navbar-header">
+            <h2>VoiceHub</h2>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'profile' %}" class="nav-item"><i class="nav-icon"></i>MyProfile</a>
+            <a href="{% url 'voice' %}" class="nav-item"><i class="nav-icon"></i>Audio</a>
+            <a href="#" class="nav-item"><i class="nav-icon"></i>Settings</a>
+            <a href="{% url 'help' %}" class="nav-item"><i class="nav-icon"></i>Help</a>
+            <a href="{% url 'subscription' %}" class="nav-item"><i class="nav-icon"></i>subscription</a>
+        </div>
+        <a href="{% url 'login' %}" class="nav-item"><i class="nav-icon"></i>Logout</a>
+    </div>
+
+
+    <!-- Main Content Section -->
+    <div class="content">
+        {% block content %}
+        <!-- Child content will be inserted here -->
+        {% endblock %}
+    </div>
+</body>
+</html>

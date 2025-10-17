@@ -1,0 +1,55 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-roboto">
+    <div class="container mx-auto px-6 py-4 flex justify-end">
+        <a href="{% url 'home' %}" class="text-gray-600 hover:text-gray-800 text-lg font-bold"><i class="fas fa-home"></i> Home</a>
+    </div>
+
+    <main class="container mx-auto px-6 py-12">
+        <h1 class="text-4xl font-bold text-center text-gray-800 mb-8">Choose Your Plan</h1>
+        <p class="text-center text-gray-600 mb-12">Upgrade your plan to get more characters and premium features for your text-to-speech needs.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Basic</h2>
+                <p class="text-gray-600 mb-6">For individuals just getting started with text to speech.</p>
+                <div class="text-4xl font-bold text-gray-800 mb-4">₹750</div>
+                <ul class="text-gray-600 mb-6 space-y-2">
+                    <li><i class="fas fa-check text-green-500"></i> 1000 characters per month</li>
+                    <li><i class="fas fa-check text-green-500"></i> Standard voices</li>
+                    <li><i class="fas fa-check text-green-500"></i> Email support</li>
+                </ul>
+                <button class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600">Subscribe</button>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Pro</h2>
+                <p class="text-gray-600 mb-6">For professionals who need more characters and features.</p>
+                <div class="text-4xl font-bold text-gray-800 mb-4">₹2250</div>
+                <ul class="text-gray-600 mb-6 space-y-2">
+                    <li><i class="fas fa-check text-green-500"></i> 10,000 characters per month</li>
+                    <li><i class="fas fa-check text-green-500"></i> Premium voices</li>
+                    <li><i class="fas fa-check text-green-500"></i> Priority email support</li>
+                </ul>
+                <button class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600">Subscribe</button>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Enterprise</h2>
+                <p class="text-gray-600 mb-6">For large teams and organizations with high usage needs.</p>
+                <div class="text-4xl font-bold text-gray-800 mb-4">₹7500</div>
+                <ul class="text-gray-600 mb-6 space-y-2">
+                    <li><i class="fas fa-check text-green-500"></i> 100,000 characters per month</li>
+                    <li><i class="fas fa-check text-green-500"></i> All voices</li>
+                    <li><i class="fas fa-check text-green-500"></i> Dedicated support</li>
+                </ul>
+                <button class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600">Subscribe</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

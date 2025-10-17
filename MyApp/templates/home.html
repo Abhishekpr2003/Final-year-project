@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Upload and Text-to-Speech</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+
+<body>
+    <header>
+        AI-Based Automatic Text Recognition and Text-to-Sound Conversion
+    </header>
+
+    <!-- Left Sidebar Navbar -->
+    <div class="navbar">
+        <div class="navbar-header">
+            <h2>VoiceHub</h2>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'profile' %}" class="nav-item"><i class="nav-icon"></i>MyProfile</a>
+            <a href="{% url 'voice' %}" class="nav-item"><i class="nav-icon"></i>Audio</a>
+            <a href="{% url 'settings' %}" class="nav-item"><i class="nav-icon"></i>Settings</a>
+            <a href="{% url 'help' %}" class="nav-item"><i class="nav-icon"></i>Help</a>
+            <a href="{% url 'subscription' %}" class="nav-item"><i class="nav-icon"></i>Subscription</a>
+        </div>
+        <a href="{% url 'login' %}" class="nav-item"><i class="nav-icon"></i>Logout</a>
+    </div>
+
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1>Welcome, {{ user.username}}!</h1>
+            <h2>Your one-stop platform for lifelike and customizable AI voice transformations!</h2>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <i class="feature-icon"></i>
+                    <h3>Image Upload</h3>
+                    <p>Upload any image containing text</p>
+                </div>
+                <div class="feature-card">
+                    <i class="feature-icon"></i>
+                    <h3>Text Recognition</h3>
+                    <p>Advanced OCR technology</p>
+                </div>
+                <div class="feature-card">
+                    <i class="feature-icon"></i>
+                    <h3>Audio Generation</h3>
+                    <p>Natural-sounding speech output</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Form to upload the image -->
+            <form id="uploadForm" method="POST" enctype="multipart/form-data" class="upload-section">
+                {% csrf_token %}
+                <div class="upload-area">
+                    <i class="upload-icon"></i>
+                    <input type="file" name="upload_image" id="upload_image" accept="image/*,application/pdf,.doc,.docx,.txt" /><br>
+                    
+                </div>
+                <br><button type="submit" class="primary-button">Upload Image</button>
+            </form>
+
+            <!-- Capture image section -->
+            <div class="capture-section">
+                <h2>Or Capture an Image</h2>
+                <button id="startCameraButton" class="camera-button">Start Camera</button>
+                <video id="video" autoplay style="display: none;"></video>
+                <button id="captureButton" style="display: none;" class="capture-button">Capture</button>
+                <canvas id="canvas" style="display: none;"></canvas>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <h2>Preview</h2>
+                <div class="preview-container">
+                    <img id="imagePreview" alt="Captured or Uploaded Image" class="preview-image"/>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <div class="text-result">
+                    <h2>Recognized Text</h2>
+                    <p id="recognizedText" class="recognized-text"></p>
+                </div>
+                <div class="audio-result">
+                    <h2>Generated Audio</h2>
+                    <!-- Audio player -->
+                    <audio id="audio" controls class="audio-player" class="download-link">
+                        <source id="audioSource" src="{{ audio_file_url }}" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <!-- Download button -->
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+   
+
+    <script>
+        // Existing JavaScript code remains unchanged
+        const startCameraButton = document.getElementById('startCameraButton');
+        const captureButton = document.getElementById('captureButton');
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const imagePreview = document.getElementById('imagePreview');
+        const recognizedTextElem = document.getElementById('recognizedText');
+        const audioElem = document.getElementById('audio');
+
+        let videoStream = null;
+
+        startCameraButton.addEventListener('click', () => {
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    videoStream = stream;
+                    video.srcObject = stream;
+                    video.style.display = 'block';
+                    captureButton.style.display = 'inline';
+                })
+                .catch(err => console.error('Error accessing webcam:', err));
+        });
+
+        captureButton.addEventListener('click', () => {
+            const context = canvas.getContext('2d');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            const capturedImage = canvas.toDataURL('image/png');
+            imagePreview.src = capturedImage;
+
+            videoStream.getTracks().forEach(track => track.stop());
+            video.style.display = 'none';
+            captureButton.style.display = 'none';
+
+            fetch('/capture_image/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: new URLSearchParams({ 'captured_image': capturedImage })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.recognized_text) {
+                    recognizedTextElem.textContent = 'Recognized Text: ' + data.recognized_text;
+                    const audioUrl = '/media/' + data.audio_file;
+                    audioElem.src = audioUrl;
+                } else {
+                    recognizedTextElem.textContent = 'Error: ' + data.message;
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+
+        const uploadInput = document.getElementById('upload_image');
+        uploadInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        const uploadForm = document.getElementById('uploadForm');
+        uploadForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const formData = new FormData(uploadForm);
+
+            fetch('/capture_image/', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.recognized_text) {
+                    recognizedTextElem.textContent = 'Recognized Text: ' + data.recognized_text;
+                    const audioUrl = '/media/' + data.audio_file;
+                    audioElem.src = audioUrl;
+                } else {
+                    recognizedTextElem.textContent = 'Error: ' + data.message;
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+</html>

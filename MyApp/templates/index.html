@@ -1,0 +1,202 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login and Registration</title>
+
+    <!--Boxicons CDN-->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+
+    
+    <!--Custom CSS-->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    
+    <div class="wrapper {% if show_signup %}active{% endif %}">
+
+        <span class="rotate-bg"></span>
+        <span class="rotate-bg2"></span>
+
+        <div class="form-box login">
+            <h2 class="title animation" style="--i:0; --j:21">Login</h2>
+
+            <form action="{% url 'login' %}" method="post">
+                {% csrf_token %}
+                <div class="input-box animation" style="--i:1; --j:22">
+                    <input type="text" id="username" name="username" required>
+                    <label for="username">Username</label>
+                    <i class='bx bxs-user'></i>
+                </div>
+
+                <div class="input-box animation" style="--i:2; --j:23">
+                    <input type="password" id="password" name="password" required disabled>
+                    <label for="password">Password</label>
+                    <i class='bx bxs-lock-alt'></i>
+                </div>
+
+                <button type="submit" class="btn animation" style="--i:3; --j:24" disabled>Login</button>
+                <p class="linkTxt animation" style="--i:5; --j:25">Don't have an account? <a href="#" class="register-link" onclick="showSignUp()">Sign Up</a></p>
+                <p class="linkTxt animation" style="--i:5; --j:25"><a href="{% url 'forgot_password' %}" class="register-link">Forgot password?</a></p>
+            </form>
+        </div>
+
+        <div class="info-text login">
+            <h2 class="animation" style="--i:0; --j:20">Welcome Back!</h2>
+            <p class="animation" style="--i:1; --j:21">Please Do login !</p>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="form-box register">
+            <h2 class="title animation" style="--i:17; --j:0">Sign Up</h2>
+        
+            <form action="{% url 'signup' %}" method="post" onsubmit="return validateSignup()">
+                {% csrf_token %}
+                <div class="input-box animation" style="--i:18; --j:1">
+                    <input type="text" id="signup-username" name="username" required>
+                    <label for="signup-username">Username</label>
+                    <i class='bx bxs-user'></i>
+                </div>
+
+                <div class="input-box animation" style="--i:19; --j:2">
+                    <input type="email" id="email" name="email" required disabled>
+                    <label for="email">Email</label>
+                    <i class='bx bxs-envelope'></i>
+                </div>
+                <!-- Assuming you want to display an error message for email validation -->
+
+                
+                <div class="input-box animation" style="--i:20; --j:3">
+                    <input type="password" id="signup-password" name="password" required disabled>
+                    <label for="signup-password">Password</label>
+                    <i class='bx bxs-lock-alt'></i>
+                </div>
+        
+                <div class="input-box animation" style="--i:21; --j:4">
+                    <input type="password" id="confirm-password" name="confirm_password" required disabled>
+                    <label for="confirm-password">Confirm Password</label>
+                    <i class='bx bxs-lock-alt'></i>
+                </div>
+        
+                <button type="submit" class="btn animation" style="--i:22; --j:5" disabled>Register</button>
+                <p class="linkTxt animation" style="--i:23; --j:6">Already have an account? <a href="#" class="login-link" onclick="showLogin()">Login</a></p>
+            </form>
+        </div>
+
+        <div class="info-text register">
+            <h2 class="animation" style="--i:17; --j:0">Join Us Today.!</h2>
+            <p class="animation" style="--i:18; --j:1">Create your account and start your journey!</p>
+        </div>
+    </div>
+
+    <script src="{% static 'js/app.js' %}"></script>
+    <script>
+        function showSignUp() {
+            document.querySelector('.wrapper').classList.add('active');
+            resetForms();
+        }
+        function showLogin() {
+            document.querySelector('.wrapper').classList.remove('active');
+            resetForms();
+        }
+
+        function resetForms() {
+            // Resetting all error messages
+            clearErrorMessages();
+            // Enabling first fields
+            document.getElementById('username').disabled = false;
+            document.getElementById('signup-username').disabled = false;
+        }
+
+        function clearErrorMessages() {
+            // Clear all error messages
+            const errorElements = document.querySelectorAll('.error-message');
+            errorElements.forEach(error => {
+                error.style.display = 'none';
+                error.textContent = '';
+            });
+        }
+    </script>
+
+   <!-- Modal for displaying messages -->
+<div id="messageModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()" style="cursor: pointer;">&times;</span>
+        <p id="modalMessage"></p>
+    </div>
+</div>
+
+<script>
+    // Create a JSON array of messages safely with no trailing commas
+    const messages = [
+        {% for message in messages %}
+            "{{ message|escapejs }}"{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Show modal for messages only if there are any
+        if (messages.length > 0 && messages[0] !== "") {
+            showModal(messages.join(' ')); // Join messages to show them in a single modal
+        }
+
+        const loginUsername = document.getElementById('username');
+        const loginPassword = document.getElementById('password');
+        const loginButton = document.querySelector('.form-box.login button');
+
+        // Enable password input based on username input
+        loginUsername.addEventListener('input', function() {
+            loginPassword.disabled = !loginUsername.value; // Disable password field if username is empty
+            loginButton.disabled = !loginPassword.value; // Enable login button based on password
+        });
+
+        // Show modal if user tries to focus on the password field without a username
+        loginPassword.addEventListener('focus', function(event) {
+            if (!loginUsername.value) {
+                showModal("Please enter the username first.");
+                event.preventDefault(); // Prevent focusing on the password field
+                loginUsername.focus(); // Optionally, focus back on the username field
+            }
+        });
+
+        // Login Password Validation
+        loginPassword.addEventListener('input', function() {
+            if (loginUsername.value) {
+                loginButton.disabled = !loginPassword.value; // Enable/disable login button
+            }
+        });
+    });
+
+    function showModal(message) {
+        const modalMessageElement = document.getElementById('modalMessage');
+        if (modalMessageElement) {
+            modalMessageElement.innerText = message; // Set the message in the modal
+            const messageModal = document.getElementById('messageModal');
+            if (messageModal) {
+                messageModal.style.display = 'flex'; // Show the modal
+                messageModal.focus(); // Focus on the modal for accessibility
+            }
+            setTimeout(closeModal, 2000); // Close the modal after 2 seconds
+        }
+    }
+
+    function closeModal() {
+        const messageModal = document.getElementById('messageModal');
+        if (messageModal) {
+            messageModal.style.display = 'none'; // Hide the modal
+        }
+    }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === "Escape") {
+            closeModal(); // Close modal on Escape key press
+        }
+    });
+</script>
+
+    
+</body>
+</html>

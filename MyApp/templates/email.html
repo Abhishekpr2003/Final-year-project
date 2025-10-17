@@ -1,0 +1,147 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email OTP</title>
+    <link rel="stylesheet" href="{% static 'css/email.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        header {
+            margin: 10px 0; /* Reduce space above and below the header */
+        }
+
+        .checkmark-container {
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            flex-direction: column;
+            margin: 10px 0; /* Adjust margin for spacing */
+            transition: opacity 0.5s ease; /* Fade in effect */
+        }
+
+        .checkmark {
+            display: none; 
+            font-size: 40px; 
+            color: rgba(0, 0, 0, 0);
+            animation: fadeIn 1s; 
+            margin-right: 10px; /* Space between image and text */
+            transition: transform 0.3s ease; 
+        }
+        .checkmark img {
+    transition: transform 0.3s ease; /* Smooth scaling */
+}
+/* Show the verified message when OTP is verified */
+.checkmark-container[data-verified="true"] .verified-message {
+    display: block;
+}
+
+/* Optional hover effect when it becomes visible */
+.checkmark-container[data-verified="true"] .checkmark:hover img {
+    transform: scale(1.1); /* Slightly enlarge the image on hover */
+}
+
+        .verified-message {
+            display: none; /* Hidden by default */
+            font-size: 25px;
+            color: black; 
+            font-weight: 600;
+        }
+
+        h4 {
+            margin: 5px 0; /* Reduce space above and below headings */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            {% if not otp_verified %}
+                <center>📧</center> <!-- Keep icons here for OTP entry -->
+            {% endif %}
+        </header>
+
+        {% if not otp_sent %}
+        <h4>Enter your email to receive an OTP</h4>
+        <form method="post">
+            {% csrf_token %}
+            <div class="input-field">
+                <input type="email" name="email" placeholder="Email" required>
+            </div>
+            <div class="input-field">
+                <button type="submit">Get OTP</button>
+            </div>
+        </form>
+        {% endif %}
+
+        {% if otp_sent and not otp_verified %}
+        <h4>Enter OTP</h4>
+        <form method="post">
+            {% csrf_token %}
+            <div class="otp-container">
+                <input type="text" name="otp-0" maxlength="1" class="otp-box" required oninput="moveFocus(this, 'next')" onkeydown="moveFocus(this, 'prev')" />
+                <input type="text" name="otp-1" maxlength="1" class="otp-box" required oninput="moveFocus(this, 'next')" onkeydown="moveFocus(this, 'prev')" />
+                <input type="text" name="otp-2" maxlength="1" class="otp-box" required oninput="moveFocus(this, 'next')" onkeydown="moveFocus(this, 'prev')" />
+                <input type="text" name="otp-3" maxlength="1" class="otp-box" required oninput="moveFocus(this, 'next')" onkeydown="moveFocus(this, 'prev')" />
+            </div>
+            <div class="input-field">
+                <button type="submit">Verify OTP</button>
+            </div>
+        </form>
+        {% endif %}
+
+        <div class="checkmark-container">
+            <div class="checkmark" data-verified="{% if otp_verified %}true{% else %}false{% endif %}">
+                <img src="{% static 'images/images.png' %}" alt="Checkmark" width="70" height="70" />
+            </div>
+            <div class="verified-message" id="verified-message">
+                OTP Verified!
+            </div>
+        </div>
+
+        {% if otp_verified %}
+        <h4>Reset Password</h4>
+        <form method="post">
+            {% csrf_token %}
+            <div class="input-field">
+                <input type="password" name="new-password" placeholder="Enter new password" required>
+            </div>
+            <div class="input-field">
+                <input type="password" name="confirm-password" placeholder="Confirm new password" required>
+            </div>
+            <div class="input-field">
+                <button type="submit">Update Password</button>
+            </div>
+        </form>
+        {% endif %}
+
+        {% if otp_sent %}
+    <div class="message-container">
+        {% for message in messages %}
+            <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+    </div>
+
+    <script src="{% static 'js/email.js' %}"></script>
+    <script>
+        const checkmark = document.querySelector('.checkmark');
+        const verifiedMessage = document.getElementById('verified-message');
+
+        if (checkmark.dataset.verified === 'true') {
+            checkmark.style.display = 'block'; 
+            verifiedMessage.style.display = 'block'; 
+        }
+    </script>
+</body>
+</html>

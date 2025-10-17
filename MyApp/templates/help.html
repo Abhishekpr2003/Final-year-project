@@ -1,0 +1,47 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="text-center max-w-2xl mx-auto">
+        <a href="{% url 'home' %}" class="inline-block mb-6 text-blue-500 text-lg font-semibold">
+            <i class="fas fa-home mr-2"></i>Home
+        </a>
+        <h1 class="text-3xl font-bold mb-4">How can we help you?</h1>
+        <p class="text-gray-600 mb-8">
+            We are here to assist you with any questions or concerns you may have. Whether you need help setting up an account, navigating our website, making a payment, or tracking your order, our support team is ready to guide you through each step. If you encounter any issues, don’t hesitate to reach out to us, 
+            and we’ll provide the necessary support to resolve your concerns quickly and effectively        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <i class="fas fa-map-marker-alt text-blue-500 text-3xl mb-4"></i>
+                <h2 class="text-lg font-semibold mb-2">OUR MAIN OFFICE</h2>
+                <p class="text-gray-600">ATME college , Mysore</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <i class="fas fa-phone-alt text-blue-500 text-3xl mb-4"></i>
+                <h2 class="text-lg font-semibold mb-2">PHONE NUMBER</h2>
+                <p class="text-gray-600">0821 259 3335</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <i class="fas fa-fax text-blue-500 text-3xl mb-4"></i>
+                <h2 class="text-lg font-semibold mb-2">Google </h2>
+                <p class="text-gray-600">
+                    For more information, <a href="https://atme.edu.in/" class="text-blue-500">click here</a> to visit our help page.
+                </p>
+                            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <i class="fas fa-envelope text-blue-500 text-3xl mb-4"></i>
+                <h2 class="text-lg font-semibold mb-2">EMAIL</h2>
+                <p class="text-gray-600"><a href="mailto:hello@theme.com" class="text-blue-500">info@atme.edu.in</a></p>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
