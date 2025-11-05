@@ -1,7 +1,6 @@
 
 cd My_Project
-cd My_Project
-$env:GOOGLE_APPLICATION_CREDENTIALS="C:\Users\abhis\Downloads\sharp-stack-446016-t7-62657fcfd604.json"
+$env:GOOGLE_APPLICATION_CREDENTIALS="C:\Users\abhis\OneDrive\Desktop\My_Project\automated-ray-459318-c2-796f78abc6a3.json"
 python manage.py runserver
 
 

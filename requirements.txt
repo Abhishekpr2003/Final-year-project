@@ -1,0 +1,5 @@
+pillow  
+opencv-python 
+google-cloud-vision
+google-cloud-texttospeech
+google-api-core
