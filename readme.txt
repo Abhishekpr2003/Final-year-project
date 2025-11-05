@@ -1,5 +1,4 @@
 
-cd My_Project
 $env:GOOGLE_APPLICATION_CREDENTIALS="C:\Users\abhis\OneDrive\Desktop\My_Project\automated-ray-459318-c2-796f78abc6a3.json"
 python manage.py runserver
 
